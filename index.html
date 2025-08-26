@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeraDownloader Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>TeraDownloader Clone</h1>
+    <input type="text" id="linkInput" placeholder="Paste Terabox link here">
+    <button onclick="getDownloadLink()">Get Download Link</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    async function getDownloadLink() {
+      const link = document.getElementById('linkInput').value;
+      if (!link) {
+        alert("Please enter a link!");
+        return;
+      }
+
+      // Backend API URL
+      const API_URL = "https://myterabot.onrender.com/api/get-download-link";
+
+      try {
+        const resp = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: link })
+        });
+
+        const data = await resp.json();
+        const dlink = data.dlink;
+        if (dlink) {
+          document.getElementById('result').innerHTML = `<a href="${dlink}" target="_blank">✅ Click to Download</a>`;
+        } else {
+          document.getElementById('result').innerText = "❌ Could not generate download link.";
+        }
+      } catch (err) {
+        document.getElementById('result').innerText = "⚠️ Error connecting to server.";
+      }
+    }
+  </script>
+</body>
+</html>
